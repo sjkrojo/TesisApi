@@ -1,0 +1,195 @@
+### Health check
+GET http://26.199.102.50:3000/health HTTP/1.1
+
+
+### GET tasks
+GET http://localhost:3000/v1/tasks HTTP/1.1
+
+
+### GET task by ID
+GET http://localhost:3000/v1/tasks/1 HTTP/1.1
+
+### CREATE entrenador
+POST http://localhost:3000/v1/users/createTrainer
+Content-Type: application/json
+
+{
+  "primer_nombre": "Carlos",
+  "segundo_nombre": "Andrés",
+  "primer_apellido": "Ramírez",
+  "segundo_apellido": "Gómez",
+  "telefono": "3105558899",
+  "correo": "carlos.ramirez@example.com",
+  "contrasena": "12345",
+  "especialidad": "CrossFit",
+  "contratado_desde": "2025-08-20"
+}
+
+
+### REGISTER new user (Usuario + Cliente)
+POST http://localhost:3000/v1/users/register
+Content-Type: application/json
+
+{
+  "primer_nombre": "Pedro",
+  "segundo_nombre": "Luis2",
+  "primer_apellido": "Sabogal",
+  "segundo_apellido": "Monroy",
+  "telefono": "3216549870",
+  "correo": "pedro@gmail.com",
+  "contrasena": "12345",
+  "rol": "entrenador",
+  "administrador": 1,
+  "cliente": {
+    "fecha_inicio": "2025-08-18",
+    "id_plan": 1,
+    "soporte_pago": "soporte_pago_juan.pdf",
+    "id_entrenador_creador": 2
+  }
+}
+
+
+### LOGIN
+POST http://localhost:3000/v1/auth/login
+Content-Type: application/json
+
+{
+  "correo": "jlsabogal@gmail.com",
+  "contrasena": "12345"
+}
+
+
+### GET all users
+GET http://localhost:3000/v1/auth/GetAllUsers HTTP/1.1
+
+
+### ============================
+### CRUD USUARIOS
+### ============================
+
+### GET all usuarios
+GET http://localhost:3000/v1/users HTTP/1.1
+
+### GET usuario by ID
+GET http://localhost:3000/v1/users/1 HTTP/1.1
+
+### UPDATE usuario
+PUT http://localhost:3000/v1/users/1
+Content-Type: application/json
+
+{
+  "primer_nombre": "Juanito",
+  "segundo_nombre": "Carlos",
+  "primer_apellido": "Pérez",
+  "segundo_apellido": "López",
+  "telefono": "3112223333",
+  "correo": "juanito.carlos@example.com",
+  "rol": "cliente",
+  "administrador": 0
+}
+
+### DELETE usuario
+DELETE http://localhost:3000/v1/users/1 HTTP/1.1
+
+
+### ============================
+### CRUD CLIENTES
+### ============================
+
+### GET all clientes
+GET http://localhost:3000/v1/clients/getClients HTTP/1.1
+
+### GET cliente por ID
+GET http://localhost:3000/v1/clients/getClientById/25
+Content-Type: application/json
+
+
+### CREATE cliente
+POST http://localhost:3000/v1/clients/createClient
+Content-Type: application/json
+
+{
+  "id_usuario": 2,
+  "fecha_inicio": "2025-08-20",
+  "id_plan": 2,
+  "soporte_pago": "soporte_pago_2.pdf",
+  "primer_nombre": "Jose",
+  "segundo_nombre": "Luis",
+  "primer_apellido": "Sabogal",
+  "segundo_apellido": "Monroy",
+  "telefono": "3028387778",
+  "correo": "jlsabogal@unbosque.edu.co",
+  "rol": "cliente",
+  "administrador": 0,
+  "id_entrenador_creador": 2
+}
+
+### UPDATE cliente
+PUT http://localhost:3000/v1/clients/updateClient/1
+Content-Type: application/json
+
+{
+  "fecha_inicio": "2025-09-01",
+  "id_plan": 3,
+  "soporte_pago": "soporte_pago_actualizado.pdf",
+  "id_entrenador_creador": 2
+}
+
+### DELETE cliente
+DELETE http://localhost:3000/v1/clients/deleteClient HTTP/1.1
+
+### ============================
+### CRUD PLANES
+### ============================
+
+### GET all planes
+GET http://localhost:3000/v1/plans/getPlans HTTP/1.1
+
+
+### GET plan by ID
+GET http://localhost:3000/v1/plans/getPlan/1 HTTP/1.1
+
+
+### CREATE plan
+POST http://localhost:3000/v1/plans/createPlan
+Content-Type: application/json
+
+{
+  "precio": 99000,
+  "duracion_dias": 30,
+  "descripcion": "Mensualidad",
+  "beneficios": "Entrenar todos los días que quiera durante un mes.",
+  "estado": "activo"
+}
+
+
+### UPDATE plan
+PUT http://localhost:3000/v1/plans/updatePlan/1
+Content-Type: application/json
+
+{
+  
+  "precio": 150000,
+  "duracion_dias": 60,
+  "descripcion": "Bimestral",
+  "beneficios": "Entrenar durante dos meses completos.",
+  "estado": "activo"
+}
+
+
+### DELETE plan
+DELETE http://localhost:3000/v1/plans/deletePlan/1 HTTP/1.1
+
+### UPDATE usuario (sin contraseña)
+PUT http://localhost:3000/v1/users/UpdateUser/7
+Content-Type: application/json
+
+{
+  "primer_nombre": "María",
+  "segundo_nombre": "Alejandra",
+  "primer_apellido": "Pérez",
+  "segundo_apellido": "López",
+  "telefono": "3219876543",
+  "rol": "cliente",
+  "administrador": 0
+}
